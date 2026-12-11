@@ -1,9 +1,11 @@
 import { boolean, doublePrecision, integer, jsonb, pgTable, text, timestamp, varchar } from "drizzle-orm/pg-core";
 
-export const rooms = pgTable("rooms", {
+// Star Traitors uses dedicated table names so it can safely share the
+// existing Supabase project without touching other games' data.
+export const rooms = pgTable("star_traitors_rooms", {
   code: varchar("code", { length: 8 }).primaryKey(),
   hostId: text("host_id").notNull(),
-  status: text("status").notNull().default("lobby"), // lobby | playing
+  status: text("status").notNull().default("lobby"),
   isPublic: boolean("is_public").notNull().default(true),
   settings: jsonb("settings").notNull().default({}),
   snapshot: jsonb("snapshot"),
@@ -15,7 +17,7 @@ export const rooms = pgTable("rooms", {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
-export const roomPlayers = pgTable("room_players", {
+export const roomPlayers = pgTable("star_traitors_room_players", {
   id: text("id").primaryKey(),
   roomCode: varchar("room_code", { length: 8 }).notNull(),
   name: text("name").notNull(),
